@@ -72,7 +72,7 @@ document.querySelectorAll('.k-bk').forEach(box=>{
     <form class="k-bk-form" novalidate>
       <div class="k-bk-2"><label>Vorname<input name="vorname" required autocomplete="given-name"></label><label>Nachname<input name="nachname" required autocomplete="family-name"></label></div>
       <label>E-Mail<input type="email" name="email" required autocomplete="email"></label>
-      <label>Betrieb und Ort<input name="betrieb" required placeholder="z. B. Autohaus Muster, Göppingen" autocomplete="organization"></label>
+      <label>Betrieb und Ort<input name="betrieb" required placeholder="z. B. Autohaus Muster, Göppingen" autocomplete="organization" value="${esc(box.dataset.betrieb||'')}"></label>
       <label>Was möchten Sie aus dem Gespräch mitnehmen?<input name="ziel" required maxlength="300" placeholder="Ein Satz reicht"></label>
       <input name="hp" class="k-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="k-bk-ok"><input type="checkbox" required><span>Ich bin einverstanden, dass meine Angaben für den Termin verarbeitet werden. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
@@ -85,7 +85,7 @@ document.querySelectorAll('.k-bk').forEach(box=>{
     return `<p class="k-bk-lbl">Lieber erst telefonieren? Ich rufe Sie zurück.</p>
     <form class="k-bk-form" data-kind="rueckruf" novalidate>
       <label>Name<input name="name" required autocomplete="name"></label>
-      <label>Betrieb und Ort<input name="betrieb" required autocomplete="organization"></label>
+      <label>Betrieb und Ort<input name="betrieb" required autocomplete="organization" value="${esc(box.dataset.betrieb||'')}"></label>
       <label>Telefon<input type="tel" name="telefon" required autocomplete="tel"></label>
       <fieldset class="k-bk-chips"><legend>Am besten erreichbar</legend>
         ${['Vormittags','Mittags','Nachmittags','Egal'].map((z,i)=>`<label><input type="radio" name="zeit" value="${z}" ${i===3?'checked':''}><span>${z}</span></label>`).join('')}
