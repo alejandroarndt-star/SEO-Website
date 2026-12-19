@@ -54,17 +54,19 @@ $$('[data-open],[data-label]').forEach(el=>{
 });
 
 /* ---------- Reel-Lupe: Display zoomt auf Vollbild ---------- */
-const NAMES={pearl:'PearlHouse, Göppingen',masson:'Masson Beauty, Eislingen'};
+const NAMES={pearl:'PearlHouse, Göppingen',masson:'Masson Beauty, Eislingen',bricks:'Brick.Parts.Studio, Eislingen'};
 const opens=$$('[data-open]');
 if(opens.length){
   const z=document.createElement('div');z.className='k-zoom';
-  z.innerHTML='<div class="k-zv"><video playsinline loop></video></div><div class="k-zui"><button class="x" aria-label="Schließen">✕</button><button class="prev" aria-label="Vorheriges Reel">‹</button><button class="next" aria-label="Nächstes Reel">›</button><button class="mute">Ton an</button><p class="lbl"></p></div>';
+  const SPK={off:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',on:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>'};
+  z.innerHTML='<div class="k-zv"><video playsinline loop></video><button class="mute" type="button" aria-label="Ton einschalten" aria-pressed="false">'+SPK.off+'</button></div><div class="k-zui"><button class="x" aria-label="Schließen">✕</button><button class="prev" aria-label="Vorheriges Reel">‹</button><button class="next" aria-label="Nächstes Reel">›</button><p class="lbl"></p></div>';
   document.body.append(z);
   const box=z.querySelector('.k-zv'),v=box.querySelector('video'),lbl=z.querySelector('.lbl'),mute=z.querySelector('.mute');
   const list=[...new Set(opens.map(o=>o.dataset.open))];let idx=0,src=null;
+  let soundOff=true;const setMute=()=>{mute.innerHTML=soundOff?SPK.off:SPK.on;mute.setAttribute('aria-label',soundOff?'Ton einschalten':'Ton ausschalten');mute.setAttribute('aria-pressed',String(!soundOff))};
   const target=()=>{const h=innerHeight*.9,w=Math.min(innerWidth*.92,h*9/16);return{left:(innerWidth-w)/2,top:(innerHeight-w*16/9)/2,width:w,height:w*16/9,radius:22}};
   const place=(r,rad)=>Object.assign(box.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:rad+'px'});
-  const load=i=>{idx=(i+list.length)%list.length;const n=list[idx];v.src=M+n+'.mp4';v.poster=M+n+'.jpg';v.muted=true;mute.textContent='Ton an';v.play().catch(()=>{});
+  const load=i=>{idx=(i+list.length)%list.length;const n=list[idx];v.src=M+n+'-ton.mp4';v.poster=M+n+'.jpg';v.muted=soundOff;setMute();v.play().catch(()=>{});
     lbl.innerHTML=(NAMES[n.split('-')[0]]||'')+'<span>Reel '+(idx+1)+' von '+list.length+'</span>'};
   const openFrom=el=>{src=el.querySelector('video')||el;const r=src.getBoundingClientRect();
     load(list.indexOf(el.dataset.open));box.style.transition='none';place(r,20);box.offsetWidth;box.style.transition='';
@@ -76,7 +78,7 @@ if(opens.length){
   z.addEventListener('click',e=>{if(e.target===z)close()});
   z.querySelector('.prev').onclick=()=>load(idx-1);
   z.querySelector('.next').onclick=()=>load(idx+1);
-  mute.onclick=()=>{v.muted=!v.muted;mute.textContent=v.muted?'Ton an':'Ton aus'};
+  mute.onclick=e=>{e.stopPropagation();soundOff=!soundOff;v.muted=soundOff;if(!soundOff)v.play().catch(()=>{});setMute()};
   addEventListener('keydown',e=>{if(!z.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')load(idx+1);if(e.key==='ArrowLeft')load(idx-1)});
   addEventListener('resize',()=>{if(z.classList.contains('on'))place(target(),22)});
 }

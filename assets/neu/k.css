@@ -61,7 +61,10 @@
 .k-zui button:hover{background:#fff;color:#000}
 .k-zui .x{top:20px;right:20px}
 .k-zui .prev{left:20px;top:50%;margin-top:-24px}.k-zui .next{right:20px;top:50%;margin-top:-24px}
-.k-zui .mute{right:20px;bottom:20px;width:auto;padding:0 18px;border-radius:999px;font-size:.9rem;font-weight:600}
+.k-zv .mute{all:unset;cursor:pointer;position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;opacity:0;transition:opacity .3s,background .2s}
+.k-zoom.on .k-zv .mute{opacity:1;transition-delay:.6s,0s}
+.k-zv .mute:hover,.k-zv .mute:focus-visible{background:#fff;color:#000}
+.k-zv .mute svg{display:block}
 .k-zui .lbl{position:absolute;left:24px;bottom:22px;color:#fff;font-weight:600}
 .k-zui .lbl span{display:block;font-weight:400;opacity:.7;font-size:.9rem}
 
@@ -297,7 +300,8 @@
 @media(max-width:760px){.k-devs{grid-template-columns:1fr}.k-gal{grid-template-columns:1fr 1fr}.k-gal img:nth-child(3){display:none}}
 
 /* ============ MENÜ: Mega-Dropdown in der Leiste + Vollbild-Menü ============ */
-.k-has{position:relative}
+.k-has{position:relative;display:flex}
+.k-has > a{display:block}
 .k-has > a::after{content:'';display:inline-block;width:6px;height:6px;margin-left:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .3s}
 .k-has:hover > a::after{transform:translateY(0) rotate(-135deg)}
 .k-mega{position:absolute;left:50%;top:100%;transform:translate(-50%,10px);padding-top:18px;opacity:0;visibility:hidden;transition:opacity .3s,transform .45s cubic-bezier(0,0,.2,1),visibility .3s}

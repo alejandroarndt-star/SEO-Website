@@ -70,3 +70,9 @@ if(set){
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});
 document.querySelectorAll('.k-lbt-i').forEach(el=>reduce?el.classList.add('in'):io.observe(el));
 })();
+
+/* Runde 10: Technik im Start-Hero driftet beim Scrollen nach außen */
+(()=>{const hg=[...document.querySelectorAll('.k-hg[data-drift]')];if(!hg.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const g=hg.map(el=>{const [x,y]=el.dataset.drift.split(',').map(Number);return{el,x,y}});let tick=false;
+  const upd=()=>{tick=false;const t=Math.min(1,scrollY/700);g.forEach(o=>o.el.style.transform=`translate(${o.x*t*90}px,${o.y*t*90}px)`)};
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd()})();

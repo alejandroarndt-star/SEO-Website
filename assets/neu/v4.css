@@ -289,3 +289,22 @@ p,li,td,a{overflow-wrap:break-word}
 .k-lbt-i .im img[src*="rode"],.k-lbt-i .im img[src*="fx3"]{height:auto;max-height:calc(var(--ih) - 16px)}
 @media(max-width:860px){.k-lbt-i{--ih:190px}}
 @media(max-width:640px){.k-g.fx3{width:165px;left:46%;bottom:16%}.k-g.tripod{width:108px;right:-4%}}
+
+/* Runde 10 (19.12.2026): Filmset-Technik auch im Start-Hero, hinter den Handys */
+.k-hero{position:relative;isolation:isolate}
+.k-hero > .wrap{position:relative;z-index:2}
+.k-hgear{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:radial-gradient(38% 34% at 50% 78%,rgba(255,236,205,.10),transparent 72%)}
+.k-hg{position:absolute;margin:0;will-change:transform}
+.k-hg img{display:block;width:100%;height:auto;filter:drop-shadow(0 34px 30px rgba(0,0,0,.75))}
+.k-hg.a7{left:5%;top:30%;width:clamp(120px,12vw,200px);rotate:10deg;filter:blur(1.4px) brightness(.75)}
+.k-hg.fx3{right:5%;top:27%;width:clamp(170px,17vw,290px);rotate:-7deg}
+.k-hg.lens{left:17%;top:58%;width:clamp(70px,6.5vw,110px);rotate:-16deg;filter:brightness(.9)}
+.k-hg.rode{right:17%;top:63%;width:clamp(120px,11vw,180px);rotate:4deg;filter:brightness(.9)}
+.k-hg.light{left:-1%;bottom:0;width:clamp(120px,11vw,180px);filter:brightness(.8)}
+.k-hg.tripod{right:-1%;bottom:0;width:clamp(120px,11vw,180px);filter:brightness(.8)}
+.k-hg.a7 > img,.k-hg.fx3 > img,.k-hg.lens > img{animation:k-bob 9s ease-in-out infinite}
+.k-hg.fx3 > img{animation-delay:-3s}.k-hg.lens > img{animation-delay:-6s}
+@media(max-width:1100px){.k-hg.lens,.k-hg.rode{display:none}}
+@media(max-width:760px){.k-hgear{display:none}}
+@media(prefers-reduced-motion:reduce){.k-hg > img{animation:none!important}}
