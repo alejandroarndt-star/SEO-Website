@@ -306,7 +306,7 @@ p,li,td,a{overflow-wrap:break-word}
 .k-hg.a7 > img,.k-hg.fx3 > img,.k-hg.lens > img{animation:k-bob 9s ease-in-out infinite}
 .k-hg.fx3 > img{animation-delay:-3s}.k-hg.lens > img{animation-delay:-6s}
 @media(max-width:1100px){.k-hg.lens,.k-hg.rode{display:none}}
-@media(max-width:760px){.k-hgear{display:none}}
+@media(max-width:760px){.k-hgear{background:radial-gradient(60% 30% at 50% 92%,rgba(255,236,205,.10),transparent 72%)}.k-hg.lens,.k-hg.rode,.k-hg.light,.k-hg.tripod{display:none}.k-hg.a7{display:block;left:-4%;top:10px;width:min(96px,25vw);rotate:12deg;filter:blur(.8px) brightness(.8)}.k-hg.fx3{display:block;right:-3%;top:4px;width:min(122px,30vw);rotate:-9deg}}
 @media(prefers-reduced-motion:reduce){.k-hg > img{animation:none!important}}
 
 .k-insta{display:block;max-width:820px;border-radius:24px;overflow:hidden;border:1px solid var(--line-2);transition:transform .5s cubic-bezier(0,0,.2,1)}
