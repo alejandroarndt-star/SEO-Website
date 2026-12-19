@@ -42,7 +42,8 @@
 
 /* Kippen zur Maus und mitlaufendes Etikett (wie die Karten bei jjettas) */
 [data-tilt]{transform-style:preserve-3d;transition:transform .5s cubic-bezier(0,0,.2,1)}
-[data-open]{cursor:none}
+[data-open]{cursor:pointer}
+.k-cursor{display:none!important}
 .k-cursor{position:fixed;left:0;top:0;z-index:400;pointer-events:none;padding:8px 14px;border-radius:999px;background:var(--ink);color:var(--on);font:600 .82rem/1 var(--body);
   transform:translate(-50%,-50%) scale(.4);opacity:0;transition:opacity .25s,transform .35s cubic-bezier(0,0,.2,1)}
 .k-cursor.on{opacity:1;transform:translate(-50%,-50%) scale(1)}

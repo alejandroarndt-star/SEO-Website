@@ -308,3 +308,7 @@ p,li,td,a{overflow-wrap:break-word}
 @media(max-width:1100px){.k-hg.lens,.k-hg.rode{display:none}}
 @media(max-width:760px){.k-hgear{display:none}}
 @media(prefers-reduced-motion:reduce){.k-hg > img{animation:none!important}}
+
+.k-insta{display:block;max-width:820px;border-radius:24px;overflow:hidden;border:1px solid var(--line-2);transition:transform .5s cubic-bezier(0,0,.2,1)}
+.k-insta img{display:block;width:100%;height:auto}
+.k-insta:hover{transform:translateY(-6px)}
