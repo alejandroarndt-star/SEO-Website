@@ -75,7 +75,7 @@ document.querySelectorAll('.k-bk').forEach(box=>{
       <label>Betrieb und Ort<input name="betrieb" required placeholder="z. B. Autohaus Muster, Göppingen" autocomplete="organization" value="${esc(box.dataset.betrieb||'')}"></label>
       <label>Was möchten Sie aus dem Gespräch mitnehmen?<input name="ziel" required maxlength="300" placeholder="Ein Satz reicht"></label>
       <input name="hp" class="k-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="k-bk-ok"><input type="checkbox" required><span>Ich bin einverstanden, dass meine Angaben für den Termin verarbeitet werden. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
+      <label class="k-bk-ok"><input type="checkbox" required><span>Ich bin einverstanden, dass meine Angaben für den Termin verarbeitet werden. Mehr in der <a href="/datenschutz">Datenschutzerklärung</a>.</span></label>
       ${st.msg?`<p class="k-bk-err">${st.msg}</p>`:''}
       <button class="kb kb-fill" type="submit" ${st.busy?'disabled':''}>${st.busy?'Wird gebucht …':'Termin buchen'}</button>
     </form>`;
@@ -91,7 +91,7 @@ document.querySelectorAll('.k-bk').forEach(box=>{
         ${['Vormittags','Mittags','Nachmittags','Egal'].map((z,i)=>`<label><input type="radio" name="zeit" value="${z}" ${i===3?'checked':''}><span>${z}</span></label>`).join('')}
       </fieldset>
       <input name="hp" class="k-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="k-bk-ok"><input type="checkbox" required><span>Ich bin einverstanden, dass meine Angaben für den Rückruf verarbeitet werden. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
+      <label class="k-bk-ok"><input type="checkbox" required><span>Ich bin einverstanden, dass meine Angaben für den Rückruf verarbeitet werden. Mehr in der <a href="/datenschutz">Datenschutzerklärung</a>.</span></label>
       ${st.msg?`<p class="k-bk-err">${st.msg}</p>`:''}
       <button class="kb kb-fill" type="submit" ${st.busy?'disabled':''}>${st.busy?'Wird gesendet …':'Rückruf anfordern'}</button>
     </form>`;
