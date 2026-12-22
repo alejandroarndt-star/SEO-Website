@@ -403,3 +403,40 @@ main .k-card[href*="brick-parts"] .tags span{border-color:#f5b400;color:#f5b400}
   .k-hbeam i{clip-path:polygon(0 0,100% 52%,100% 100%,0 11%);background:linear-gradient(150deg,rgba(255,240,215,.5),rgba(255,240,215,.14) 55%,transparent 92%)}
   .k-hset .k-set-floor{display:none}
 }
+
+/* Runde 14 (23.12.2026): Filmklappe statt weißer Kästen. Texte bleiben gleich, nur das Aussehen ändert sich. */
+:root{--slate-bg:#141414;--slate-line:#2c2c2c;--slate-ink:#f3f3f1;--slate-mut:#a7a39b;--slate-stripes:repeating-linear-gradient(-45deg,#f1efea 0 16px,#111 16px 32px)}
+/* Leistungs-Karten */
+.k-svw-grid{counter-reset:sz}
+.k-svw{counter-increment:sz;background:var(--slate-bg);color:var(--slate-ink);border:1px solid var(--slate-line);padding:40px 22px 24px;overflow:visible}
+.k-svw::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;border-radius:26px 26px 0 0;background:var(--slate-stripes);transform-origin:12px 22px;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.k-svw:hover::before{transform:rotate(-7deg)}
+.k-svw::after{content:"SZENE " counter(sz,decimal-leading-zero) " · KONTOR";position:absolute;left:22px;top:34px;font:600 .72rem/1 var(--body);letter-spacing:.12em;color:#8a867e}
+.k-svw .stage{margin:20px -4px 12px;background:radial-gradient(46% 62% at 50% 100%,#3b352b 0%,#1b1a18 62%,var(--slate-bg) 100%);border-radius:18px}
+.k-svw .stage::after{background:rgba(0,0,0,.55)}
+.k-svw h3{color:var(--slate-ink)}
+.k-svw p{color:var(--slate-mut)}
+.k-svw .k-lnk{color:var(--slate-ink)}
+/* alle übrigen Kästen im Inhalt */
+main :is(.k-c1,.k-c2,.k-c3,.k-c4,.k-c5):not(.k-card){position:relative;background:var(--slate-bg);color:var(--slate-ink);--on:var(--slate-ink);border:1px solid var(--slate-line);overflow:hidden}
+main :is(.k-c1,.k-c2,.k-c3,.k-c4,.k-c5):not(.k-card)::before{content:"";position:absolute;left:0;right:0;top:0;height:18px;z-index:3;background:var(--slate-stripes);transform-origin:10px 18px;transition:transform .25s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+main :is(.k-c1,.k-c2,.k-c3,.k-c4,.k-c5):not(.k-card):hover::before{transform:rotate(-4deg)}
+main :is(.k-c1,.k-c2,.k-c3,.k-c4,.k-c5):not(.k-card) :is(.k-lede,.k-txt,p,li,small){color:var(--slate-mut)}
+main :is(.k-c1,.k-c2,.k-c3,.k-c4,.k-c5):not(.k-card) :is(h2,h3,b,.n,.k-h2,.k-word){color:var(--slate-ink)}
+main :is(.k-c1,.k-c2,.k-c3,.k-c4,.k-c5):not(.k-card) .kb-fill{background:var(--slate-ink);color:#111;border-color:var(--slate-ink)}
+main :is(.k-cs-facts,.k-vowc) > div{border-color:var(--slate-line);padding-top:34px}
+main .k-cs-facts small{color:#8a867e}
+main .k-cs-tile .ph{margin-top:calc(-1 * clamp(28px,4vw,48px) + 18px)}
+main .k-stn{--c:#1b1a18;--on:var(--slate-ink);position:relative;overflow:hidden;background:var(--slate-bg);border-color:var(--slate-line)}
+main .k-stn[open]{background:#1b1a18;border-color:#3a3630}
+main .k-stn[open]::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:var(--slate-stripes)}
+main .k-stn[open] summary{padding-top:32px}
+main .k-stn[open] .t small,main .k-stn[open] p{color:var(--slate-mut)}
+main .k-next{background:var(--slate-bg)}
+main .k-next p{color:#8a867e}
+main .k-about{padding-top:calc(clamp(32px,6vw,80px) + 10px)}
+/* Mega-Menü: Kontor-Logo wie das Instagram-Profilbild statt großer Social-Media-Kachel */
+.k-mega-logo{display:grid;place-items:center;min-height:240px;border-radius:18px;background:#0b0b0c;border:1px solid var(--slate-line)}
+.k-mega-logo span{display:grid;place-items:center;width:190px;aspect-ratio:1;border-radius:50%;background:#f1efea;color:#111;font-family:var(--display);font-weight:800;font-size:2.4rem;letter-spacing:-.04em}
+.k-mega-logo span{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.k-mega-logo:hover span{transform:scale(1.05) rotate(-3deg)}
