@@ -393,3 +393,13 @@ main .k-card[href*="brick-parts"] .tags span{border-color:#f5b400;color:#f5b400}
 .k-flg img{display:block;width:clamp(150px,14vw,230px);height:auto;filter:drop-shadow(0 30px 28px rgba(0,0,0,.7));animation:k-bob 8s ease-in-out infinite}
 .k-flg.r1 img{width:clamp(130px,12vw,200px)}
 
+/* Runde 13 (23.12.2026): Mobil wie Über Kontor, nur Leuchte mit flackerndem Lichtkegel und eine Kamera */
+@media(max-width:760px){
+  .k-hset .k-hgear{display:block!important}
+  .k-hset .k-hg{display:none!important}
+  .k-hset .k-hg.light{display:block!important;left:-34px;bottom:auto;top:-6px;width:96px;filter:none;rotate:8deg}
+  .k-hset .k-hg.fx3{display:block!important;right:-22px;top:-6px;width:min(118px,30vw);rotate:-10deg;opacity:1}
+  .k-hbeam{display:block!important;left:34px;top:4px;width:88%;height:420px;filter:blur(14px)}
+  .k-hbeam i{clip-path:polygon(0 0,100% 52%,100% 100%,0 11%);background:linear-gradient(150deg,rgba(255,240,215,.5),rgba(255,240,215,.14) 55%,transparent 92%)}
+  .k-hset .k-set-floor{display:none}
+}
