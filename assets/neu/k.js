@@ -68,11 +68,14 @@ if(opens.length){
   const place=(r,rad)=>Object.assign(box.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:rad+'px'});
   const load=i=>{idx=(i+list.length)%list.length;const n=list[idx];v.src=M+n+'-ton.mp4';v.poster=M+n+'.jpg';v.muted=soundOff;setMute();v.play().catch(()=>{});
     lbl.innerHTML=(NAMES[n.split('-')[0]]||'')+'<span>Reel '+(idx+1)+' von '+list.length+'</span>'};
-  const openFrom=el=>{src=el.querySelector('video')||el;const r=src.getBoundingClientRect();
-    load(list.indexOf(el.dataset.open));box.style.transition='none';place(r,20);box.offsetWidth;box.style.transition='';
-    z.classList.add('on');document.body.classList.add('k-lock');cur.classList.remove('on');
-    requestAnimationFrame(()=>place(target(),22))};
-  const close=()=>{const r=src?src.getBoundingClientRect():target();place(r,20);z.classList.add('closing');z.classList.remove('on');document.body.classList.remove('k-lock');setTimeout(()=>{z.classList.remove('closing');if(!z.classList.contains('on'))v.pause()},700)};
+  /* Öffnen und Schließen als ruhige Blende statt Morph aus dem schrägen Handy (das flackerte und blieb hängen) */
+  let tmr=0;
+  const openFrom=el=>{src=el.querySelector('video')||el;clearTimeout(tmr);
+    load(list.indexOf(el.dataset.open));place(target(),22);z.classList.remove('closing');
+    z.classList.add('on');document.body.classList.add('k-lock');cur.classList.remove('on')};
+  const close=()=>{z.classList.add('closing');z.classList.remove('on');document.body.classList.remove('k-lock');clearTimeout(tmr);
+    tmr=setTimeout(()=>{z.classList.remove('closing');if(!z.classList.contains('on')){v.pause();v.removeAttribute('src');v.load()}},420);
+    document.querySelectorAll('.k-fan video,.k-strip video,.k-iph video,.k-reel video').forEach(x=>{const r=x.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)x.play().catch(()=>{})})};
   opens.forEach(o=>o.addEventListener('click',e=>{e.preventDefault();openFrom(o)}));
   z.querySelector('.x').onclick=close;
   z.addEventListener('click',e=>{if(e.target===z)close()});
@@ -80,7 +83,7 @@ if(opens.length){
   z.querySelector('.next').onclick=()=>load(idx+1);
   mute.onclick=e=>{e.stopPropagation();soundOff=!soundOff;v.muted=soundOff;if(!soundOff)v.play().catch(()=>{});setMute()};
   addEventListener('keydown',e=>{if(!z.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')load(idx+1);if(e.key==='ArrowLeft')load(idx-1)});
-  addEventListener('resize',()=>{if(z.classList.contains('on'))place(target(),22)});
+  addEventListener('resize',()=>{place(target(),22)});
 }
 
 /* ---------- 3D-Osmo / Mic mit Drehteller ---------- */
