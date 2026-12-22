@@ -79,19 +79,3 @@ document.querySelectorAll('.k-lbt-i').forEach(el=>reduce?el.classList.add('in'):
 
 /* Runde 11: Licht im Start-Hero geht an */
 (()=>{const h=document.querySelector(".k-hset");if(h)requestAnimationFrame(()=>setTimeout(()=>h.classList.add("on"),250))})();
-
-/* Runde 12c (22.12.2026): Technik-Freisteller über die ganze Seite verteilt, abwechselnd links und rechts */
-(()=>{const me=[...document.scripts].find(s=>/assets\/neu\/v4\.js/.test(s.src));if(!me)return;
-  const M=me.src.replace(/neu\/v4\.js.*$/,'media/');
-  const G=['gear-fx3.webp','gear-bell.webp','gear-rode.webp','gear-card.webp','gear-gm2470.webp','gear-a7iv.webp','gear-fx30.webp','gear-aputure.webp'];
-  const WM=/fx3|rode|gm2470|a7iv|fx30|aputure|tripod/;
-  const secs=[...document.querySelectorAll('main > section.k-s')].filter(s=>!s.matches('.k-hero,.k-hset,#termin,.k-plat-sec')&&!s.querySelector('.k-strip,.k-belt,.k-bk,.k-hgear')&&s.offsetHeight>260);
-  if(!secs.length)return;let n=0,usedWM=false;const items=[];
-  secs.forEach((s,i)=>{if(i%2)return;const g=G[n%G.length],side=n%2?'r':'l';n++;if(WM.test(g))usedWM=true;
-    s.classList.add('k-gpos');const f=document.createElement('figure');f.className='k-gfl '+side;f.setAttribute('aria-hidden','true');
-    f.style.top=(18+((n*37)%46))+'%';f.style.rotate=(side==='l'?-1:1)*(6+(n*5)%9)+'deg';
-    f.innerHTML='<img src="'+M+g+'" alt="" loading="lazy">';s.prepend(f);items.push(f)});
-  if(usedWM&&!document.querySelector('.k-credit')){const ft=document.querySelector('footer');if(ft)ft.insertAdjacentHTML('beforebegin',"<section class=\"k-credit\"><div class=\"wrap\"><p>Bildnachweis: Kameras und Objektiv: <a href=\"https://commons.wikimedia.org/wiki/File:Sony_FX3_with_Sony_FE_24mm_F1.4_GM_-_by_Henry_S%C3%B6derlund_(51061907312,_cropped).jpg\" rel=\"nofollow noopener\" target=\"_blank\">Henry S\u00f6derlund</a>, <a href=\"https://creativecommons.org/licenses/by/2.0/\" rel=\"nofollow noopener\" target=\"_blank\">CC BY 2.0</a>. Licht: <a href=\"https://commons.wikimedia.org/wiki/File:Aputure_HR672C_LED_light_on_a_stand.jpg\" rel=\"nofollow noopener\" target=\"_blank\">Sam Wilson</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" rel=\"nofollow noopener\" target=\"_blank\">CC BY-SA 4.0</a>. Stativ: <a href=\"https://commons.wikimedia.org/wiki/File:123_365_Manfrotto_190XB_%2B_804RC2_(5685134538).jpg\" rel=\"nofollow noopener\" target=\"_blank\">Andr\u00e9s Nieto Porras</a>, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\" rel=\"nofollow noopener\" target=\"_blank\">CC BY-SA 2.0</a>. Mikrofone: <a href=\"https://commons.wikimedia.org/wiki/File:Rode_Wireless_Go_II_Set.jpg\" rel=\"nofollow noopener\" target=\"_blank\">-stk</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" rel=\"nofollow noopener\" target=\"_blank\">CC BY-SA 4.0</a>. Alle freigestellt und verkleinert von Kontor, die freigestellten Fassungen stehen unter derselben Lizenz. Osmo Pocket: DJI.</p></div></section>")}
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let tk=false;
-  const upd=()=>{tk=false;const vh=innerHeight;items.forEach(f=>{const r=f.parentElement.getBoundingClientRect();const p=(r.top+r.height/2-vh/2)/vh;f.style.transform='translateY('+(p*-60).toFixed(1)+'px)'})};
-  addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});upd()})();

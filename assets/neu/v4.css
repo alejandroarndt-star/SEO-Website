@@ -392,13 +392,4 @@ main .k-card[href*="brick-parts"] p{color:#cfcfcf}
 main .k-card[href*="brick-parts"] .tags span{border-color:#f5b400;color:#f5b400}
 .k-flg img{display:block;width:clamp(150px,14vw,230px);height:auto;filter:drop-shadow(0 30px 28px rgba(0,0,0,.7));animation:k-bob 8s ease-in-out infinite}
 .k-flg.r1 img{width:clamp(130px,12vw,200px)}
-/* Runde 12c: Technik über die ganze Seite verteilt */
-main{overflow-x:clip}
-.k-gpos{position:relative}
-.k-gfl{position:absolute;z-index:0;pointer-events:none;width:clamp(120px,10vw,190px);will-change:transform}
-.k-gfl img{display:block;width:100%;height:auto;filter:drop-shadow(0 28px 26px rgba(0,0,0,.65));animation:k-bob 9s ease-in-out infinite}
-.k-gfl.l{left:max(-40px,calc((100vw - 1200px) / 2 - 170px))}
-.k-gfl.r{right:max(-40px,calc((100vw - 1200px) / 2 - 170px))}
-.k-gpos > .wrap{position:relative;z-index:1}
-@media(max-width:1360px){.k-gfl{display:none}}
-@media(prefers-reduced-motion:reduce){.k-gfl img{animation:none}}
+
