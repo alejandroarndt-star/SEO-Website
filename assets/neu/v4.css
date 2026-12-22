@@ -343,3 +343,62 @@ p,li,td,a{overflow-wrap:break-word}
 @media(max-width:760px){.k-hbeam{display:none}}
 .k-hset::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(11,11,12,0),#0b0b0c)}
 @media(max-width:760px){.k-hset .k-hg.lens,.k-hset .k-hg.rode,.k-hset .k-hg.light,.k-hset .k-hg.tripod{display:none}.k-hset .k-hg.a7{left:-4%;top:10px;width:min(96px,25vw);rotate:12deg;filter:blur(.8px) brightness(.8)}.k-hset .k-hg.fx3{right:-3%;top:4px;width:min(122px,30vw);rotate:-9deg}}
+
+/* Runde 12 (22.12.2026): weiße Filmset-Karten im Kontor-Look (wie das Instagram-Profilbild) */
+.k-svw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.k-svw{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px 22px 24px;border-radius:26px;background:#f1efea;color:#111;overflow:hidden;transition:transform .5s cubic-bezier(0,0,.2,1)}
+.k-svw .stage{position:relative;display:grid;place-items:center;height:230px;margin:-4px -4px 14px;border-radius:20px;background:radial-gradient(60% 55% at 50% 62%,#ffffff 0%,#e7e3da 70%,#dedad0 100%);overflow:hidden}
+.k-svw .stage::after{content:"";position:absolute;left:18%;right:18%;bottom:16px;height:18px;border-radius:50%;background:rgba(0,0,0,.22);filter:blur(10px)}
+.k-svw .stage > img{position:relative;z-index:1;width:78%;max-height:190px;object-fit:contain;filter:drop-shadow(0 24px 22px rgba(0,0,0,.28));transition:transform .7s cubic-bezier(0,0,.2,1)}
+.k-svw .stage .k-iph{position:relative;z-index:1;rotate:-6deg;transition:transform .7s cubic-bezier(0,0,.2,1);box-shadow:0 26px 30px -12px rgba(0,0,0,.45)}
+.k-svw:nth-child(3) .stage .k-iph{rotate:6deg}
+.k-svw:hover{transform:translateY(-8px)}
+.k-svw:hover .stage > img{transform:scale(1.06) rotate(-3deg)}
+.k-svw:hover .stage .k-iph{transform:scale(1.06) translateY(-4px)}
+.k-svw h3{font-family:var(--display);font-weight:var(--dw);font-size:1.55rem;letter-spacing:-.025em;line-height:1.05;margin:0;color:#111}
+.k-svw p{margin:0;flex:1;color:#55524c;font-size:1rem}
+.k-svw .k-lnk{align-self:start;color:#111;margin-top:10px}
+.k-iph .k-scr > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.k-ad{position:absolute;left:8%;right:8%;bottom:7%;z-index:2;padding:4px 6px;border-radius:6px;background:rgba(255,255,255,.92);color:#111;font:600 9px/1.2 var(--body);text-align:center}
+@media(max-width:860px){.k-svw-grid{grid-template-columns:1fr}.k-svw .stage{height:200px}}
+.k-center-btn{justify-content:center!important}
+.k-svw .k-iph,.k-svw .k-scr,.k-svw .k-isl{display:block}
+.k-svw .stage > img{max-height:172px}
+.k-svw-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:860px){.k-svw-grid.two{grid-template-columns:1fr}}
+
+/* Runde 12b: alle bunten Kästen im Inhalt werden weiße Kontor-Karten */
+main :is(.k-c1,.k-c2,.k-c3,.k-c4,.k-c5){background:#f1efea;color:#111;--on:#111}
+main :is(.k-c1,.k-c2,.k-c3,.k-c4,.k-c5) :is(.k-lede,.k-txt,p,li){color:#4f4b45}
+main :is(.k-c1,.k-c2,.k-c3,.k-c4,.k-c5) :is(h2,h3,b,.n,.k-h2,.k-word){color:#111}
+main :is(.k-cs-facts,.k-vowc) > div{border:1px solid #e0dbd1}
+main .k-cs-facts small{color:#7a746a;opacity:1}
+main .k-cs-tile .n{color:#111}
+main .k-stn{--c:#f1efea;--on:#111}
+main .k-stn[open] .t small,main .k-stn[open] p{color:#4f4b45}
+main .k-next{background:#f1efea}
+main .k-next p{color:#7a746a}
+/* Referenz-Karten in den Farben der Kunden */
+main .k-card[href*="pearlhouse"]{background:#e9dfd2;color:#3b2a1f}
+main .k-card[href*="pearlhouse"] :is(h3,p){color:#3b2a1f}
+main .k-card[href*="pearlhouse"] .tags span{border-color:rgba(59,42,31,.35);color:#3b2a1f}
+main .k-card[href*="masson"]{background:#151311;color:#efe6d6;border:1px solid #3a3226}
+main .k-card[href*="masson"] h3{color:#efe6d6}
+main .k-card[href*="masson"] p{color:#c9b48a}
+main .k-card[href*="masson"] .tags span{border-color:#c9a46a;color:#c9a46a}
+main .k-card[href*="brick-parts"]{background:#0d0d0d;color:#fff;border:1px solid #2a2a2a}
+main .k-card[href*="brick-parts"] h3{color:#f5b400}
+main .k-card[href*="brick-parts"] p{color:#cfcfcf}
+main .k-card[href*="brick-parts"] .tags span{border-color:#f5b400;color:#f5b400}
+.k-flg img{display:block;width:clamp(150px,14vw,230px);height:auto;filter:drop-shadow(0 30px 28px rgba(0,0,0,.7));animation:k-bob 8s ease-in-out infinite}
+.k-flg.r1 img{width:clamp(130px,12vw,200px)}
+/* Runde 12c: Technik über die ganze Seite verteilt */
+main{overflow-x:clip}
+.k-gpos{position:relative}
+.k-gfl{position:absolute;z-index:0;pointer-events:none;width:clamp(120px,10vw,190px);will-change:transform}
+.k-gfl img{display:block;width:100%;height:auto;filter:drop-shadow(0 28px 26px rgba(0,0,0,.65));animation:k-bob 9s ease-in-out infinite}
+.k-gfl.l{left:max(-40px,calc((100vw - 1200px) / 2 - 170px))}
+.k-gfl.r{right:max(-40px,calc((100vw - 1200px) / 2 - 170px))}
+.k-gpos > .wrap{position:relative;z-index:1}
+@media(max-width:1360px){.k-gfl{display:none}}
+@media(prefers-reduced-motion:reduce){.k-gfl img{animation:none}}

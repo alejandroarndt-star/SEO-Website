@@ -26,7 +26,7 @@ document.querySelectorAll('.k-bk').forEach(box=>{
 
   function kopf(){
     return `<div class="k-bk-hd">
-      <img src="assets/img/alejandro-avatar.jpg" alt="Alejandro Arndt" width="56" height="56" loading="lazy">
+      <img src="/assets/img/alejandro-avatar.jpg" alt="Alejandro Arndt" width="56" height="56" loading="lazy">
       <div><small>Alejandro Arndt, Kontor</small><h3>Erstgespräch</h3>
       <p class="k-bk-meta"><span>${ICON.uhr}30 Min.</span><span>${ICON.cam}Google Meet, Link per Mail</span></p></div>
     </div>
