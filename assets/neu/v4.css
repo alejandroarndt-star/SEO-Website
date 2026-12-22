@@ -318,3 +318,28 @@ p,li,td,a{overflow-wrap:break-word}
 @media(max-width:700px){.k-xl.k-long{font-size:min(3rem,calc((100vw - 44px) / 7.9))}}
 .k-cs-facts > div{min-width:0}
 .k-cs-facts b{overflow-wrap:anywhere}
+
+/* Runde 11 (22.12.2026): Start-Hero als Filmset wie Über Kontor, Handys in der Mitte */
+.k-hset{--lw:clamp(150px,14vw,220px);min-height:min(100vh,980px);background:radial-gradient(120% 80% at 50% 100%,#17161a 0%,#0b0b0c 60%)}
+.k-hset .k-hgear{background:none}
+.k-hset .k-set-glow{background:radial-gradient(40% 40% at 50% 70%,rgba(255,236,205,.16),transparent 70%)}
+.k-hset.on .k-set-glow{opacity:1}
+.k-hset.on .k-set-beam{animation:k-lighton 1.6s steps(1,end) .4s forwards}
+.k-hset .k-set-floor{height:26%}
+.k-hset .k-hg.light{left:1%;bottom:0;width:var(--lw);filter:none;z-index:2}
+.k-hset .k-hg.tripod{right:1%;bottom:0;width:clamp(140px,13vw,205px);filter:none;z-index:2}
+.k-hset .k-hg.fx3{right:9%;top:26%;width:clamp(180px,17vw,290px);rotate:-7deg}
+.k-hset .k-hg.a7{left:4%;top:33%;width:clamp(130px,12vw,200px);rotate:9deg;filter:blur(1.4px) brightness(.75)}
+.k-hset .k-hg.lens{left:19%;top:auto;bottom:9%;width:clamp(80px,7vw,120px);rotate:-14deg;filter:none}
+.k-hset .k-hg.rode{right:18%;top:auto;bottom:6%;width:clamp(130px,12vw,200px);rotate:4deg;filter:none}
+@media(prefers-reduced-motion:reduce){.k-hset.on .k-set-beam{animation:none;opacity:1}}
+@media(max-width:1100px){.k-hset .k-hg.lens,.k-hset .k-hg.rode{display:none}}
+@media(max-width:760px){.k-hset{min-height:0}.k-hset .k-set-beam,.k-hset .k-set-floor{display:none}.k-hset .k-set-glow{opacity:1}}
+/* Runde 11b: Lichtkegel von der Leuchte schräg nach oben auf die Handys, weiche Kanten */
+.k-hbeam{position:absolute;z-index:3;pointer-events:none;left:calc(1% + var(--lw) * .72);top:calc(100% - var(--lw) * 2.2 - 40%);width:56%;height:50%;filter:blur(22px);opacity:0;mix-blend-mode:screen}
+.k-hbeam i{position:absolute;inset:0;clip-path:polygon(0 72%,0 95%,100% 100%,100% 4%);background:linear-gradient(80deg,rgba(255,240,215,.55),rgba(255,240,215,.16) 55%,transparent 88%)}
+.k-hset.on .k-hbeam{animation:k-lighton 1.6s steps(1,end) .4s forwards}
+@media(prefers-reduced-motion:reduce){.k-hset.on .k-hbeam{animation:none;opacity:1}}
+@media(max-width:760px){.k-hbeam{display:none}}
+.k-hset::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(11,11,12,0),#0b0b0c)}
+@media(max-width:760px){.k-hset .k-hg.lens,.k-hset .k-hg.rode,.k-hset .k-hg.light,.k-hset .k-hg.tripod{display:none}.k-hset .k-hg.a7{left:-4%;top:10px;width:min(96px,25vw);rotate:12deg;filter:blur(.8px) brightness(.8)}.k-hset .k-hg.fx3{right:-3%;top:4px;width:min(122px,30vw);rotate:-9deg}}

@@ -76,3 +76,6 @@ document.querySelectorAll('.k-lbt-i').forEach(el=>reduce?el.classList.add('in'):
   const g=hg.map(el=>{const [x,y]=el.dataset.drift.split(',').map(Number);return{el,x,y}});let tick=false;
   const upd=()=>{tick=false;const t=Math.min(1,scrollY/700);g.forEach(o=>o.el.style.transform=`translate(${o.x*t*90}px,${o.y*t*90}px)`)};
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd()})();
+
+/* Runde 11: Licht im Start-Hero geht an */
+(()=>{const h=document.querySelector(".k-hset");if(h)requestAnimationFrame(()=>setTimeout(()=>h.classList.add("on"),250))})();
