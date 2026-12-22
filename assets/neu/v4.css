@@ -530,3 +530,5 @@ main .k-stn[open]::before{animation:k-clap .55s cubic-bezier(.3,.7,.4,1)}
   .k-set .k-g.light{left:1%}
   .k-set .k-g.tripod{right:1%}
 }
+/* Handy: leichtere Schatten auf den schwebenden Freistellern (weniger Rechenlast beim Scrollen) */
+@media(max-width:760px){.k-g img,.k-hg img,.k-flg img,.k-plight img{filter:drop-shadow(0 16px 14px rgba(0,0,0,.6))}.k-hg.a7,.k-g.a7{filter:none}}

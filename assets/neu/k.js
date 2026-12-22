@@ -18,7 +18,7 @@ const onScroll=()=>{
   if(hdr)hdr.classList.toggle('scrolled',scrollY>8);
   if(fan&&!reduce)fan.style.setProperty('--spread',Math.min(1,scrollY/420).toFixed(3));
 };
-addEventListener('scroll',onScroll,{passive:true});onScroll();
+let skT=false;addEventListener('scroll',()=>{if(!skT){skT=true;requestAnimationFrame(()=>{skT=false;onScroll()})}},{passive:true});onScroll();
 
 /* ---------- Vollbild-Menü ---------- */
 const menu=document.querySelector('.k-menu');

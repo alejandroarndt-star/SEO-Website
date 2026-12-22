@@ -1,3 +1,5 @@
+/* Handy: Technik bewegt sich beim Scrollen nicht mit (ruckelte), nur das sanfte Schweben bleibt */
+const MOB=matchMedia('(max-width: 760px), (pointer: coarse)').matches;
 /* Runde 7: Markierung beim Scrollen, Videos nur im Bild, Raw-vs-Edited-Bühne, Ton, Stapelkarten, Parallax */
 (function(){
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -47,12 +49,12 @@ $$('.rvx').forEach(x=>{
 const cards=$$('.k-sc');
 const stackFx=()=>{cards.forEach((c,j)=>{const n=cards[j+1];if(!n){c.style.transform='';c.style.filter='';return}
   const a=c.getBoundingClientRect(),b=n.getBoundingClientRect();const p=Math.max(0,Math.min(1,(a.bottom-b.top)/a.height));
-  c.style.transform=`scale(${1-p*.06})`;c.style.filter=`brightness(${1-p*.35})`})};
+  c.style.transform=`scale(${1-p*.06})`;if(!MOB)c.style.filter=`brightness(${1-p*.35})`})};
 
 /* Parallax für schwebende Elemente */
-const par=$$('[data-par]');
-const parFx=()=>{const y=scrollY;par.forEach(el=>{el.style.transform=`translate3d(0,${(-y*parseFloat(el.dataset.par)).toFixed(1)}px,0)`})};
-if(!reduce){const f=()=>{stackFx();parFx()};addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f()}
+const par=MOB?[]:$$('[data-par]');
+const parFx=()=>{const y=scrollY;if(y>innerHeight*1.5)return;par.forEach(el=>{el.style.transform=`translate3d(0,${(-y*parseFloat(el.dataset.par)).toFixed(1)}px,0)`})};
+if(!reduce&&(cards.length||par.length)){let tk=false;const f=()=>{tk=false;stackFx();parFx()};addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(f)}},{passive:true});f()}
 })();
 
 /* Runde 9: Filmset, Licht geht an, Teile weichen beim Scrollen zur Seite */
@@ -65,14 +67,14 @@ if(set){
   const f=()=>{const h=set.offsetHeight,p=Math.max(0,Math.min(1,scrollY/h));const w=innerWidth;
     g.forEach(o=>{o.el.style.transform=`translate3d(${(o.x*p*w*.18).toFixed(1)}px,${(o.y*p*h*.35).toFixed(1)}px,0) rotate(${(o.r*p).toFixed(2)}deg)`});
     set.style.setProperty('--p',p.toFixed(3))};
-  if(!reduce){addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f()}
+  if(!reduce&&!MOB){let tk=false;addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{tk=false;if(scrollY<set.offsetHeight*1.3)f()})}},{passive:true});f()}
 }
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});
 document.querySelectorAll('.k-lbt-i').forEach(el=>reduce?el.classList.add('in'):io.observe(el));
 })();
 
 /* Runde 10: Technik im Start-Hero driftet beim Scrollen nach außen */
-(()=>{const hg=[...document.querySelectorAll('.k-hg[data-drift]')];if(!hg.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+(()=>{const hg=[...document.querySelectorAll('.k-hg[data-drift]')];if(!hg.length||MOB||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const g=hg.map(el=>{const [x,y]=el.dataset.drift.split(',').map(Number);return{el,x,y}});let tick=false;
   const upd=()=>{tick=false;const t=Math.min(1,scrollY/700);g.forEach(o=>o.el.style.transform=`translate(${o.x*t*90}px,${o.y*t*90}px)`)};
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd()})();
