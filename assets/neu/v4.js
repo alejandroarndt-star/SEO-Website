@@ -79,3 +79,9 @@ document.querySelectorAll('.k-lbt-i').forEach(el=>reduce?el.classList.add('in'):
 
 /* Runde 11: Licht im Start-Hero geht an */
 (()=>{const h=document.querySelector(".k-hset");if(h)requestAnimationFrame(()=>setTimeout(()=>h.classList.add("on"),250))})();
+
+/* Runde 15: Filmklappe öffnet sich überall um ca. 12 px, egal wie breit der Kasten ist; Licht in den Leistungs-Heros */
+(()=>{const sel='.k-svw, main .k-c1:not(.k-card), main .k-c2:not(.k-card), main .k-c3:not(.k-card), main .k-c4:not(.k-card), main .k-c5:not(.k-card), main .k-stn';
+  const set=()=>document.querySelectorAll(sel).forEach(el=>{const w=el.offsetWidth||300;el.style.setProperty('--clap',(Math.atan(12/w)*180/Math.PI).toFixed(2)+'deg')});
+  set();addEventListener('resize',set);addEventListener('load',set);
+  const lit=document.querySelector('.k-lit');if(lit)requestAnimationFrame(()=>setTimeout(()=>lit.classList.add('on'),250))})();
